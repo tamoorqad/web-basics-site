@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Cheat Sheet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- nav Bar -->
+    <nav>
+        <a href="index.html">
+            <h2>Web Basics</h2>
+        </a>
+
+        <ul>
+            <li><a href="html.html">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="js.html">JavaScript</a></li>
+        </ul>
+    </nav>
+
+    <main>
+          <!-- below is the content for the css same format as the html cheatsheet jsut doffernt text-->
+        <header>
+            <h1>CSS Cheat Sheet</h1>
+            <p>
+                This cheat sheet explains the most important CSS ideas for styling webpages. If HTML is the frame of a
+                house, CSS is what controls how it looks—such as the colors, fonts, spacing, layout, and how it adapts to
+                different screen sizes. Separating design into CSS keeps the HTML structure clean and easy to read.
+            </p>
+        </header>
+        
+        <input id="search" type="search" placeholder="Search topics..." /> 
+
+        <section>
+            <details>
+                <summary><h2>1. What CSS Does</h2></summary> <!-- detail and summary turn it into a dropdown-->
+                <p>
+                    CSS is responsible for the visual appearance of a webpage. While HTML defines
+                    the structure, CSS defines how that structure is displayed. This includes
+                    colors, font styles, spacing, alignment, and layout.
+                </p>
+                <p>
+                    Syntax: selector { property: value; }
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>2. Adding CSS to Your Page</h2></summary>
+                <p>
+                    CSS can be written directly inside an HTML file or placed in a separate stylesheet.
+                    Using an external CSS file is the best practice because it allows you to style
+                    multiple pages from one location and keeps your project organized.
+                </p>
+                <p>
+                    Syntax: &lt;link rel="stylesheet" href="style.css"&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>3. CSS Selectors</h2></summary>
+                <p>
+                    Selectors tell CSS which elements to style. You can target elements by tag name,
+                    class, or ID. Choosing the correct selector helps you apply styles efficiently
+                    and avoid conflicts.
+                </p>
+                <p>
+                    Syntax: p {}, .classname {}, #idname {}
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>4. Styling Text</h2></summary>
+                <p>
+                    CSS gives you full control over text appearance. You can change font size,
+                    font family, weight, spacing, and alignment. Good text styling improves
+                    readability and overall user experience.
+                </p>
+                <p>
+                    Syntax: font-size, font-family, font-weight, text-align, line-height
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>5. Colors and Backgrounds</h2></summary>
+                <p>
+                    Colors can be applied to text, backgrounds, borders, and more. CSS supports
+                    named colors, HEX values, RGB, and gradients. Backgrounds can also include images
+                    that enhance the design without affecting content.
+                </p>
+                <p>
+                    Syntax: color, background-color, background-image
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>6. Box Model</h2></summary>
+                <p>
+                    Every HTML element is treated as a box. The box model consists of content,
+                    padding, border, and margin. Understanding this model is essential for spacing,
+                    alignment, and layout control.
+                </p>
+                <p>
+                    Syntax: margin, padding, border, box-sizing
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>7. Width, Height, and Display</h2></summary>
+                <p>
+                    CSS controls the size and behavior of elements using width and height.
+                    The display property determines how elements behave — whether they act
+                    as blocks, inline elements, or inline blocks.
+                </p>
+                <p>
+                    Syntax: width, height, display
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>8. Flexbox</h2></summary>
+                <p>
+                    Flexbox is a layout system designed to arrange items in rows or columns.
+                    It makes centering, spacing, and responsive layouts much easier than
+                    traditional methods like floats.
+                </p>
+                <p>
+                    Syntax: display: flex, justify-content, align-items, gap
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>9. Responsive Design</h2></summary>
+                <p>
+                    Responsive design ensures that a website looks good on all screen sizes.
+                    Media queries allow you to apply different styles depending on the
+                    device width, making your site mobile-friendly.
+                </p>
+                <p>
+                    Syntax: @media (max-width: 600px) { ... }
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>10. Targeting Specific Elements</h2></summary>
+                <p>
+                    CSS allows you to target elements based on their position or state.
+                    This includes selecting children, hovering over elements, or styling
+                    elements inside containers.
+                </p>
+                <p>
+                    Syntax: .container p, p:first-child, button:hover
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>11. Classes vs IDs</h2></summary>
+                <p>
+                    Classes are used to style multiple elements, while IDs are meant for
+                    unique elements. IDs have higher specificity than classes, meaning
+                    they override class styles when conflicts occur.
+                </p>
+                <p>
+                    Syntax: .className {}, #idName {}
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>12. Positioning Elements</h2></summary>
+                <p>
+                    Positioning allows you to control where elements appear on the page.
+                    Elements can be positioned relative to themselves, their parent,
+                    or the entire viewport.
+                </p>
+                <p>
+                    Syntax: position: static | relative | absolute | fixed
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>13. Borders, Radius, and Shadows</h2></summary>
+                <p>
+                    Borders outline elements, border-radius rounds corners, and box-shadow
+                    adds depth. These properties help create modern, visually appealing designs.
+                </p>
+                <p>
+                    Syntax: border, border-radius, box-shadow
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>14. Transitions and Hover Effects</h2></summary>
+                <p>
+                    Transitions allow CSS to animate changes smoothly, such as color changes
+                    when hovering over buttons. These effects add polish and interactivity
+                    without JavaScript.
+                </p>
+                <p>
+                    Syntax: transition, :hover
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>15. CSS Specificity & Cascade</h2></summary>
+                <p>
+                    When multiple CSS rules apply to the same element, specificity determines
+                    which rule wins. Inline styles override IDs, IDs override classes, and
+                    classes override element selectors.
+                </p>
+                <p>
+                    Syntax: inline > #id > .class > element
+                </p>
+            </details>
+        </section>
+    </main>
+
+ <button id="backToTop">↑ Top</button> <!--back to top button -->
+ <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Cheat Sheet</title>
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- nav Bar -->
+    <nav>
+        <a href="index.html">
+            <h2>Web Basics</h2>
+        </a>
+        <ul>
+            <li><a href="html.html">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="js.html">JavaScript</a></li>
+        </ul>
+    </nav>
+    <main>
+        <!-- again exact same format as the html and css page just different contentt-->
+        <header>
+            <h1>JavaScript Cheat Sheet</h1>
+            <p>
+                This cheat sheet covers the essential concepts needed to understand how JavaScript brings interactivity to websites. 
+                If HTML is the frame of a house and CSS is how it looks, JavaScript is what makes things work—like switches, doors, and 
+                controls—reacting to clicks, updating content, changing styles, and responding to what the user does.
+            </p>
+        </header>
+ 
+        <input id="search" type="search" placeholder="Search topics..." /> 
+
+
+        <section>
+            <details>
+                <summary><h2>1. What JavaScript Does</h2></summary>
+                <p>
+                    JavaScript adds “life” to a webpage. While HTML builds the structure and CSS controls the design,
+                    JavaScript handles actions and behavior like clicking buttons, updating content, running animations,
+                    validating forms, and responding to scrolling. In other words, JavaScript makes your page interactive.
+                </p>
+                <p>
+                    Syntax: JS runs inside &lt;script&gt;...&lt;/script&gt; or a separate file linked with
+                    &lt;script src="file.js"&gt;&lt;/script&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>2. Variables (let, const, var)</h2></summary>
+                <p>
+                    Variables store information so your script can use it later. Use <strong>let</strong> when the value may change
+                    (like a score or counter). Use <strong>const</strong> when the value should stay the same
+                    (like a fixed username or configuration setting). <strong>var</strong> is older and usually avoided
+                    because it behaves differently with scope and can cause confusion in bigger projects.
+                </p>
+                <p>
+                    Syntax: let x = value; const name = value;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>3. Data Types</h2></summary>
+                <p>
+                    JavaScript has different data types that affect how values behave. Common ones include:
+                    numbers (math), strings (text), booleans (true/false), arrays (lists of values),
+                    and objects (grouped data). Knowing the type helps you avoid errors—like trying to do math on text.
+                </p>
+                <p>
+                    Syntax: "text", 123, true, [ ], { }
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>4. Operators</h2></summary>
+                <p>
+                    Operators let you work with values. You'll use math operators to calculate, comparison operators
+                    to check if something is equal or greater/less, and logical operators to combine conditions.
+                    This is a core part of making decisions in code (like “if the score is greater than 10, show a message”).
+                </p>
+                <p>
+                    Syntax: a + b, x === y, condition && otherCondition
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>5. Functions</h2></summary>
+                <p>
+                    Functions are reusable blocks of code. They help organize your script so you don't repeat yourself.
+                    You can create a function once (like “openDropdown” or “changeTheme”) and call it whenever needed.
+                    Functions also make code easier to read and debug.
+                </p>
+                <p>
+                    Syntax: function name() { ... } or arrow functions: const name = () =&gt; { ... }
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>6. Events</h2></summary>
+                <p>
+                    Events are actions the user performs: clicking, typing, scrolling, submitting a form, etc.
+                    JavaScript “listens” for these events and then runs code in response. Most interactive websites
+                    are built around event-driven programming.
+                </p>
+                <p>
+                    Syntax: element.addEventListener("event", function)
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>7. Querying the DOM (Selecting Elements)</h2></summary>
+                <p>
+                    The DOM (Document Object Model) is basically your webpage represented as a structure JavaScript can access.
+                    To change anything on the page, you first have to select it. You can select by ID, class, or tag.
+                    This is the starting point for things like dropdowns, button actions, and dynamic content.
+                </p>
+                <p>
+                    Syntax: document.getElementById(), document.querySelector(), document.querySelectorAll()
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>8. Changing Text and HTML</h2></summary>
+                <p>
+                    JavaScript can update what appears on the page by changing an element's text or HTML.
+                    This is how you create things like “Welcome back” messages, counters, alerts, or updating a section
+                    based on user input. Use <strong>textContent</strong> for plain text and <strong>innerHTML</strong>
+                    when you actually want to insert HTML tags.
+                </p>
+                <p>
+                    Syntax: element.textContent = "..."; element.innerHTML = "...";
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>9. Changing Styles</h2></summary>
+                <p>
+                    JavaScript can modify CSS styles directly to show/hide items, change colors, move elements,
+                    and create interactive effects. This is useful for things like toggling a menu, switching dark mode,
+                    highlighting a clicked item, or showing dropdown content.
+                </p>
+                <p>
+                    Syntax: element.style.property = "value"
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>10. Conditions (if, else, else if)</h2></summary>
+                <p>
+                    Conditions allow your code to make decisions. JavaScript checks if something is true and then runs
+                    specific instructions. For example: “If the user clicked the button, open the dropdown,” or
+                    “If the input is empty, show an error message.”
+                </p>
+                <p>
+                    Syntax: if (condition) { ... } else { ... }
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>11. Loops</h2></summary>
+                <p>
+                    Loops repeat instructions until something is complete. They're useful for going through lists,
+                    repeating tasks, and handling multiple elements at once (like adding click events to 15 cheat sheet items).
+                    A <strong>for</strong> loop is common when you know how many times to repeat, and <strong>while</strong>
+                    is used when you repeat until a condition changes.
+                </p>
+                <p>
+                    Syntax: for (...) { ... }, while (...) { ... }
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>12. Arrays</h2></summary>
+                <p>
+                    Arrays store multiple values in one place, like a list. They're great for storing repeated data
+                    such as a list of topics, button labels, or user scores. Arrays are powerful because you can loop through them,
+                    access items by index, and update them easily.
+                </p>
+                <p>
+                    Syntax: const list = [item1, item2]; list[0]
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>13. Objects</h2></summary>
+                <p>
+                    Objects group related information together using key/value pairs. They're perfect for representing
+                    something with multiple properties—like a user (name, age, email), a settings menu (theme, fontSize),
+                    or a cheat sheet item (title, explanation, code).
+                </p>
+                <p>
+                    Syntax: const obj = { key: value }; access with obj.key
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>14. JSON (JavaScript Object Notation)</h2></summary>
+                <p>
+                    JSON is a text format used to send and store data. It looks similar to objects, which makes it easy
+                    for JavaScript to work with. JSON is commonly used when websites communicate with servers or when saving data.
+                    You convert JSON to an object using <strong>JSON.parse()</strong>, and convert an object to JSON using
+                    <strong>JSON.stringify()</strong>.
+                </p>
+                <p>
+                    Syntax: JSON.parse(), JSON.stringify()
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>15. Console & Debugging</h2></summary>
+                <p>
+                    The browser console helps you test code and find errors. You can print values to the console to check
+                    what your code is doing step-by-step. This is one of the fastest ways to troubleshoot issues like
+                    “my button doesn't work” or “my variable is undefined.”
+                </p>
+                <p>
+                    Syntax: console.log("message")
+                </p>
+            </details>
+        </section>
+    </main>
+ <button id="backToTop">↑ Top</button> <!--back to top button -->
+ <script src="script.js" defer></script>
+</body>
+</html>

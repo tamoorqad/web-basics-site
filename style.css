@@ -1,0 +1,377 @@
+/* first i need to set a website standard so i make these global changes */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {/* styles fonts spacing and hides any overflow */
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b0f18;
+    color: #e9eefc;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/*adds the glowng effect in the bacground */
+body::before {
+    content: ""; 
+    position: fixed; 
+    inset: 0;
+    background:/* here i adjsut size colour and tranparency of the glow effect*/ 
+    radial-gradient(1200px 1500px at 10% 20%, rgba(167, 60, 255, 0.18), transparent 55%),
+    radial-gradient(1700px 1450px at 90% 30%, rgba(0, 180, 255, 0.12), transparent 55%),
+    radial-gradient(1900px 1600px at 50% 95%, rgba(255, 80, 80, 0.1), transparent 60%);
+    filter: blur(0px);
+    z-index: -2;
+}
+
+a {/*style all the links*/
+    color: inherit;
+    text-decoration: none;
+}
+
+main { /*style layout for content under main*/
+    width: min(980px, 92vw);
+    margin: 0 auto;
+    padding: 28px 0 70px;
+}
+
+/* nav bar for all 3 pages, centered, translucent, and i use sticky for asthetics*/
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; 
+    align-items: center;
+    padding: 22px 4vw; 
+    background: rgba(10, 14, 24, 0.78);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(14px); /* translucent effect*/
+}
+
+/* style logo and keep it on the left*/
+nav a h2 {
+    font-size: 1.45rem; 
+    letter-spacing: 0.8px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #8992e1, #59b8d2, #eef2ef);
+   -webkit-background-clip: text; /*webkit and this keep gradient visible on diferent browsers*/
+    background-clip: text;
+    color: transparent;
+}
+
+/* center the 3 tabs */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center; 
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {/*style the 3 tabs*/
+    display: inline-block;
+    padding: 12px 18px; 
+    border-radius: 999px;/* capsule shape */
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;/*smoother hover effect*/
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* hilight te navbar tab that we are om i will use js for this*/
+nav ul li a.active {
+  background: rgba(125, 226, 255, 0.14);
+  border-color: rgba(125, 226, 255, 0.55);
+  transform: translateY(-5px);
+}
+
+nav ul li a:hover { /* add hover effect*/
+    transform: translateY(-7px);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(125, 226, 255, 0.38);
+}
+
+
+/* style all headers on the cheatsheet tabs */
+header {
+    margin-top: 24px;
+    margin-bottom: 18px;
+    padding: 18px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(211, 10, 10, 0.08);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+header h1 {
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem);/*scale text to screen size*/
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+}
+
+header p {
+    color: rgba(233, 238, 252, 0.86);
+}
+
+/* styling the dropdowns */
+section {
+    margin-top: 14px;
+}
+
+details {
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(214, 40, 40, 0.04);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+details:hover {
+    transform: translateY(-8px);
+    border-color: rgba(170, 184, 255, 0.25);
+    background: rgba(255, 255, 255, 0.055);
+}
+
+summary {/*making the dropdowns clcikable and additonal styling with responsiveness*/
+    cursor: pointer;
+    padding: 16px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    position: relative;
+}
+
+summary::-webkit-details-marker {/*default */
+    display: none;
+}
+
+summary h2 {
+    font-size: 1.05rem;
+    letter-spacing: 0.2px;
+}
+
+/* adds the arrow for the dropdown */
+summary::after { 
+    content: "▾";
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* this style will apply to the header when summary is open */
+details[open] summary {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(90deg, rgba(125, 60, 255, 0.15), rgba(0, 180, 255, 0.12), rgba(255, 80, 120, 0.10)); 
+}
+
+details[open] summary::after { /*flips arrow again*/
+    transform: rotate(180deg);
+}
+
+/*  content of dropdown  */
+details p {
+    padding: 12px 16px 16px;
+    color: rgba(233, 238, 252, 0.90);
+}
+
+/* style the syntax inside dropdown  */
+details p:last-child {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    font-family: "Courier New", Courier, monospace;
+    color: rgba(125, 226, 255, 0.92);
+}
+
+/*make all buttons look capsul shaped, add gradient and hover like i did earlier */
+button {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #0b0f18;
+    background: linear-gradient(90deg, #7de2ff, #aab8ff, #ff7aa0);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.02);
+    filter: brightness(1.05);
+}
+
+button:active {
+    transform: translateY(0px) scale(0.99);
+}
+
+/*landing page */
+.landing-page { /*this fills the screen and centers all the content on landing page */
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+#search { /* search bar*/
+  width: 100%;
+  margin: 18px 0 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font-size: 1rem;
+}
+
+#search::placeholder {
+  color: rgba(233, 238, 252, 0.55);
+}
+
+/* image wrapper */
+.hero-image {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.hero-image img { /*background will fill the landing page*/
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.08);
+    filter: brightness(0.62) contrast(1.08) saturate(1.05);
+}
+
+/* i added a dark overlay because background image was to bright*/
+.hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+    radial-gradient(900px 520px at 45% 35%, rgba(18, 18, 24, 0.15), rgba(8, 10, 14, 0.78) 70%),
+    linear-gradient(180deg, rgba(10, 12, 16, 0.45), rgba(7, 9, 12, 0.86));
+}
+
+/* box to add content into makes landing page look nicer */
+.hero-content {
+    width: min(980px, 94vw);
+    padding: 34px 30px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(10, 14, 24, 0.54);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 26px 85px rgba(0, 0, 0, 0.62);
+    position: relative;
+}
+
+/* font, size and text gradient for the texr on the 'title card' */
+.hero-content h1 {
+    font-size: clamp(2.6rem, 5.2vw, 3.6rem);
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, #ffffff, #aab8ff, #7de2ff);
+    -webkit-background-clip: text;/*visable on multiple browsers */
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 0.4px;
+}
+
+/* scale text to screen and spacing */
+.hero-content p {
+    margin-top: 14px;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
+/*  button custumization on the landing page */
+.hero-content button {
+    margin-top: 10px;
+    padding: 14px 22px;
+    font-size: 1.05rem;
+}
+
+/* fade in text */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 1.35s ease forwards;
+}
+
+/* the time between each chunk of text fading in */
+.r1 { animation-delay: 0.4s; }
+.r2 { animation-delay: 2.0s; }
+.r3 { animation-delay: 3.6s; }
+.r4 { animation-delay: 5.2s; }
+.r5 { animation-delay: 6.8s; }
+
+@keyframes fadeUp {/*when animation will run set the opcaity to 1 so text is visible*/
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*making the website responsive on all devices and screens */
+
+/*this section is for mobile it lets the nav bar stack, add spacing and make the padding elss so it can fit on screen */
+@media (max-width: 720px) {
+    nav {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 18px 4vw;
+    }
+
+    nav a {
+        justify-self: start;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .hero-content {
+        padding: 26px 18px;
+    }
+}
+
+
+
+
+
+/* Reference
+- slides you posted 
+- chatgpt to understand concepts, debug, ask questions and help me plan in what order i should create the css - but wrote everything myself
+- https://www.w3schools.com/cssref/pr_gen_content.php
+content property how to use 
+- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-x
+to learn about overflow and how to use it 
+- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/inset
+to learn how to make inset work again
+- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip
+for -webkit-background-clip: text; property
+- https://www.w3schools.com/css/css_positioning.asp
+taught me about the sticky property and why its better for nav bars
+-https://www.w3schools.com/css/css3_gradients.asp
+https://www.w3schools.com/css/css3_gradients_radial.asp
+i use gradients alot for the rainbow-ish look so these taught me that 
+- https://www.w3schools.com/cssref/sel_hover.php
+- https://www.w3schools.com/css/css3_transitions.asp
+- https://www.w3schools.com/cssref/css_pr_translate.php
+to recall hover effect and how to make it smooth 
+- https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using
+how i learned to animate the text on the landing page 
+- https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using
+for media and figure out how to make my website resposnive.*/

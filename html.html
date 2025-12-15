@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Cheat Sheet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- nav Bar -->
+    <nav>
+        <!-- logo that when clcik sends you back to landing page  -->
+        <a href="index.html">
+            <h2>Web Basics</h2>
+        </a>
+
+        <!-- nav bar Links -->
+        <ul>
+            <li><a href="html.html">HTML</a></li>
+            <li><a href="css.html">CSS</a></li>
+            <li><a href="js.html">JavaScript</a></li>
+        </ul>
+    </nav>
+
+    <!-- below is all the content : Heading -> explanation -> syntax for each topic -->
+    <main>
+        <header>
+            <h1>HTML Cheat Sheet</h1>
+            <p>
+                This cheat sheet summarizes the most important HTML concepts in simple language. Each section explains what an element 
+                does and shows the basic syntax. You can think of HTML like the frame of a house- it defines the structure and content, 
+                but not the paint, decorations, or how things work.
+            </p>
+        </header>
+
+        <input id="search" type="search" placeholder="Search topics..." /> <!--just puts a search bar on the page -->
+
+        <!-- all the difeent elemts and things i want to make notes on -->
+        <section>
+            <details>
+                <summary><h2>1. Basic HTML Structure</h2></summary> <!-- detail and summary turn it into a dropdown-->
+                <p><!--i break text into different lines because its more readable for me-->
+                    HTML pages follow a required structure so the browser knows how to interpret the content.
+                    The doctype is important because it declares HTML5, which tells the browser what rules to follow.
+                    The &lt;html&gt; element wraps everything on the page, the &lt;head&gt; stores information about the page
+                    (like the title and meta settings), and the &lt;body&gt; holds the content the user actually sees.
+                </p>
+                <p>
+                    Syntax: &lt;!DOCTYPE html&gt; then &lt;html&gt;, &lt;head&gt;...&lt;/head&gt;, &lt;body&gt;...&lt;/body&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>2. Headings (h1-h6)</h2></summary>
+                <p>
+                    Headings outline the structure of a webpage. &lt;h1&gt; is the main title and is usually used once,
+                    while &lt;h2&gt;-&lt;h6&gt; break the content into sections and smaller subsections.
+                    This isn't just for looks — headings help users scan the page quickly and they also help search engines
+                    understand what your page is about.
+                </p>
+                <p>
+                    Syntax: &lt;h1&gt;...&lt;/h1&gt; through &lt;h6&gt;...&lt;/h6&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>3. Paragraphs (p)</h2></summary>
+                <p>
+                    Paragraphs represent blocks of text. They help separate ideas and naturally add spacing,
+                    which makes content easier to read. Most “normal writing” on a webpage should be inside
+                    &lt;p&gt; tags so the browser formats it as readable text instead of one long line.
+                </p>
+                <p>
+                    Syntax: &lt;p&gt;Text&lt;/p&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>4. Links (a tag)</h2></summary>
+                <p>
+                    Links let users move to other pages, websites, or even jump to sections on the same page.
+                    The href attribute sets the destination. You can also add options like target="_blank"
+                    if you want the link to open in a new tab. Links are a big part of how users navigate your site.
+                </p>
+                <p>
+                    Syntax: &lt;a href="URL"&gt;Clickable text&lt;/a&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>5. Images (img tag)</h2></summary>
+                <p>
+                    Images embed pictures directly onto a page. The src attribute tells the browser where the image file is.
+                    The alt attribute is extremely important because it describes the image for accessibility (screen readers),
+                    and it also shows up if the image fails to load. Keeping image file paths organized makes your site easier to manage.
+                </p>
+                <p>
+                    Syntax: &lt;img src="path" alt="description"&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>6. Lists (ul, ol, li)</h2></summary>
+                <p>
+                    Lists organize information into easy-to-read structures. Use &lt;ul&gt; for bullet lists and &lt;ol&gt; for numbered lists.
+                    Every list item goes inside an &lt;li&gt;. Lists are great for steps, features, menus, and anything that needs clear grouping.
+                </p>
+                <p>
+                    Syntax: &lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt; or &lt;ol&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ol&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>7. Containers (div and span)</h2></summary>
+                <p>
+                    Containers group content for layout or styling purposes. A &lt;div&gt; is block-level, meaning it usually starts on a new line
+                    and is used for bigger sections like page layouts or cards. A &lt;span&gt; is inline, meaning it stays inside a line of text
+                    and is used for small styling or labeling inside a paragraph. Both are commonly used with class and id attributes.
+                </p>
+                <p>
+                    Syntax: &lt;div&gt;...&lt;/div&gt; and &lt;span&gt;...&lt;/span&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>8. Tables (table, tr, td, th)</h2></summary>
+                <p>
+                    Tables organize data into rows and columns. The &lt;table&gt; tag holds everything.
+                    Each row is made with &lt;tr&gt;. Regular cells are &lt;td&gt; and header cells are &lt;th&gt;,
+                    which are typically bold and used for titles like “Name” or “Grade.” Tables are best for actual data,
+                    not for general page layout.
+                </p>
+                <p>
+                    Syntax: &lt;table&gt;&lt;tr&gt;&lt;th&gt;...&lt;/th&gt;&lt;td&gt;...&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>9. Advanced Table Controls</h2></summary>
+                <p>
+                    Tables can merge cells or separate content into sections to make them easier to read and style.
+                    colspan merges columns, rowspan merges rows, and tags like &lt;thead&gt;, &lt;tbody&gt;, and &lt;tfoot&gt;
+                    divide the table into logical parts (header, main body, and footer). This improves readability and makes styling cleaner.
+                </p>
+                <p>
+                    Syntax: colspan, rowspan, &lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>10. Forms (form tag)</h2></summary>
+                <p>
+                    Forms collect user input. The &lt;form&gt; element wraps inputs, buttons, and other controls.
+                    The action attribute decides where to send the data, and the method determines how it’s sent
+                    (usually GET or POST). Forms are used for logins, signups, searches, contact pages, and surveys.
+                </p>
+                <p>
+                    Syntax: &lt;form action="URL" method="post"&gt;...&lt;/form&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>11. Input Controls</h2></summary>
+                <p>
+                    These are the elements users interact with inside forms. A &lt;label&gt; explains what a field is for,
+                    &lt;input&gt; can collect many types of data (text, email, password, number, etc.),
+                    &lt;textarea&gt; is used for longer responses, and &lt;button&gt; performs actions like submitting the form.
+                    Clear labels improve usability and accessibility.
+                </p>
+                <p>
+                    Syntax: &lt;input&gt;, &lt;textarea&gt;, &lt;button&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>12. HTML5 Validation Attributes</h2></summary>
+                <p>
+                    Browsers can validate input automatically using special attributes. required forces a field to be filled in,
+                    minlength and maxlength control text length, and types like email, url, and number check for proper formatting.
+                    This helps prevent bad data before the form is submitted.
+                </p>
+                <p>
+                    Syntax: required, minlength, maxlength
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>13. Global Attributes</h2></summary>
+                <p>
+                    Global attributes can be used on almost any HTML element. id uniquely identifies an element (usually used once),
+                    class groups elements for styling (used many times), style applies inline CSS (not ideal for big projects, but useful sometimes),
+                    and title shows tooltip information when hovered. These attributes help you target and organize elements.
+                </p>
+                <p>
+                    Syntax: id, class, style, title
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>14. Semantic Elements</h2></summary>
+                <p>
+                    Semantic elements describe the structure and purpose of page sections, which makes your HTML clearer.
+                    For example, &lt;header&gt; contains introductory info, &lt;nav&gt; holds menus,
+                    &lt;main&gt; contains the primary content, &lt;section&gt; groups related topics,
+                    and &lt;footer&gt; shows closing details. Semantic tags improve organization and accessibility.
+                </p>
+                <p>
+                    Syntax: &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, &lt;footer&gt;
+                </p>
+            </details>
+        </section>
+
+        <section>
+            <details>
+                <summary><h2>15. Comments</h2></summary>
+                <p>
+                    Comments allow notes inside HTML that don't appear on the webpage. They're helpful for organization,
+                    explanations, and reminders while coding — especially in bigger files or group projects.
+                    Comments are also useful when you come back later and need to remember what a section was meant to do.
+                </p>
+                <p>
+                    Syntax: &lt;!-- Comment text --&gt;
+                </p>
+            </details>
+        </section>
+    </main>
+
+    <button id="backToTop">↑ Top</button> <!--back to top button -->
+
+    <script src="script.js" defer></script>
+</body>
+</html>
+
+
+
+<!-- https://www.geeksforgeeks.org/html/how-to-display-html-tags-as-plain-text-in-html/ 
+ i used this website to learn how to type tags as text on html-->
